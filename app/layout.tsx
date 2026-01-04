@@ -1,33 +1,19 @@
-import React from "react";
+import "./globals.css";
 
 export const metadata = {
-  title: "MPG Setup",
-  description: "MPG Suspension Setup Manager",
+  title: "MPG SETUP",
+  description: "MPG Suspension Setup App",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="es">
-      <head>
-        <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#facc15" />
-        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-      </head>
-      <body>
+      <body style={{ background: "#0f0f0f", color: "#facc15", margin: 0 }}>
         {children}
-
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js');
-  });
-}
-`,
-          }}
-        />
       </body>
     </html>
   );
